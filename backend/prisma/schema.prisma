@@ -1,0 +1,94 @@
+generator client {
+  provider ="prisma-client-js"
+}
+
+datasource db {
+  provider ="postgresql"
+  url=  env("DATABASE_URL")
+}
+
+enum Role{
+  TRAVELLER
+  GUIDE
+  ADMIN
+}
+
+enum GuideType{
+  LOCAL
+  LICENSED
+}
+
+enum FitnessLevel{
+  BEGINNER
+  MODERATE
+  ATHLETIC
+}
+
+enum TrekkingExperience {
+  NONE
+  SOME_DAY_HIKES
+  MULTI_DAY_TREKS
+  HIGH_ALTITUDE
+}
+
+enum Difficulty {
+  EASY
+  MODERATE
+  CHALLENGING
+  EXTREME
+}
+
+enum TimeDurability {
+  DAYS_1_TO_3
+  DAYS_4_TO_7
+  DAYS_8_TO_14
+  DAYS_15_PLUS
+}
+
+model User {
+  id               String            @id @default(uuid())
+  name             String
+  email            String            @unique
+  phone            String            @unique
+  password         String
+  profilePicture   String?
+  role             Role              @default(TRAVELLER)
+  travellerProfile TravellerProfile?
+  guideProfile     GuideProfile?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+}
+
+model TravellerProfile {
+  id                  String             @id @default(uuid())
+  userId              String             @unique
+  user                User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ageRange            String
+  fitnessLevel        FitnessLevel
+  trekkingExperience  TrekkingExperience
+  timeDurability      TimeDurability
+  preferredDifficulty Difficulty
+  travelInterests     String[]
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+}
+
+model GuideProfile {
+  id                  String    @id @default(uuid())
+  userId              String    @unique
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  guideType           GuideType
+  // Required for ALL guides (both LOCAL and LICENSED)
+  citizenshipNumber   String
+  nidNumber           String
+  citizenshipFrontUrl String?   // Populated on document upload (or required if single-step multipart)
+  citizenshipBackUrl  String?
+  nidImageUrl         String?
+  // Required ONLY for LICENSED guides
+  licenseNumber       String?
+  licenseImageUrl     String?
+  // Admin approval status
+  isVerified          Boolean   @default(false)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
