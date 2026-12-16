@@ -11,7 +11,7 @@ export const register = async (req: Request, res: Response): Promise<void> => {
       email,
       phone,
       password,
-      role = "TRAVELLR",
+      role = "TRAVELLER",
       // Traveller fields
       ageRange,
       fitnessLevel,
@@ -146,7 +146,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
     //FInd user by EITHER email OR phone
     const user = await prisma.user.findFirst({
       where: {
-        OR: [{ email: loginId.tolowercase() }, { phone: loginId }],
+        OR: [{ email: loginId.toLowerCase() }, { phone: loginId }],
       },
       include: {
         travellerProfile: true,
