@@ -18,6 +18,11 @@ enum GuideType{
   LICENSED
 }
 
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
 enum FitnessLevel{
   BEGINNER
   MODERATE
@@ -74,21 +79,20 @@ model TravellerProfile {
 }
 
 model GuideProfile {
-  id                  String    @id @default(uuid())
-  userId              String    @unique
-  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                  String             @id @default(uuid())
+  userId              String             @unique
+  user                User               @relation(fields: [userId], references: [id], onDelete: Cascade)
   guideType           GuideType
-  // Required for ALL guides (both LOCAL and LICENSED)
   citizenshipNumber   String
   nidNumber           String
-  citizenshipFrontUrl String?   // Populated on document upload (or required if single-step multipart)
+  citizenshipFrontUrl String?
   citizenshipBackUrl  String?
   nidImageUrl         String?
-  // Required ONLY for LICENSED guides
   licenseNumber       String?
   licenseImageUrl     String?
-  // Admin approval status
-  isVerified          Boolean   @default(false)
-  createdAt           DateTime  @default(now())
-  updatedAt           DateTime  @updatedAt
+  verificationStatus  VerificationStatus @default(PENDING)
+  rejectionReason     String?
+  isVerified          Boolean            @default(false)
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
 }
