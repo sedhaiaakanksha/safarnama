@@ -45,6 +45,12 @@ enum TimeDurability {
   DAYS_15_PLUS
 }
 
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
 model User {
   id               String            @id @default(uuid())
   name             String
@@ -86,8 +92,9 @@ model GuideProfile {
   nidImageUrl         String?
   // Required ONLY for LICENSED guides
   licenseNumber       String?
-  licenseImageUrl     String?
-  // Admin approval status
+  licenseImageUrl     String?     // Admin approval 
+  VerificationStatus  VerificationStatus @default(PENDING)
+  rejectionReason     String?
   isVerified          Boolean   @default(false)
   createdAt           DateTime  @default(now())
   updatedAt           DateTime  @updatedAt

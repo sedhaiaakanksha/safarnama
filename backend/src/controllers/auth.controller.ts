@@ -71,6 +71,18 @@ export const register = async (req: Request, res: Response): Promise<void> => {
         });
         return;
       }
+
+      const existingUser = await prisma.user.findFirst({
+        where: {
+          OR: [{ email: email.toLowerCase().trim() }, { phone: phone.trim() }],
+        },
+      });
+
+      if (existingUser) {
+        res
+          .status(409)
+          .json({ error: "User with this email or phone already exists" });
+      }
     }
     const hashedPassword = await bcrypt.hash(password, 10);
 
@@ -108,6 +120,7 @@ export const register = async (req: Request, res: Response): Promise<void> => {
         id: true,
         name: true,
         email: true,
+        phone: true,
         role: true,
         travellerProfile: true,
         guideProfile: true,
