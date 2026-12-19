@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import authRoutes from "./routes/auth.routes";
 import adminRoutes from "./routes/admin.routes";
+import guideRoutes from "./routes/guide.routes";
 
 const app = express();
 //Global Middleware
@@ -15,6 +16,14 @@ app.get("/health", (_req, res) => {
 
 //API Routes
 app.use("/api/auth", authRoutes);
+
+app.use("/api/admin", adminRoutes);
+
+// Serve uploaded KYC & profile images
+app.use("/uploads", express.static("uploads"));
+
+// Mount guide routes
+app.use("/api/guides", guideRoutes);
 
 //404 Handler for unknown routes
 app.use((_req, res) => {
