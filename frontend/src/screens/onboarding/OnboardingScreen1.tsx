@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/AppNavigator';
+import OnboardingHeader from '../../components/OnboardingHeader';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Onboarding1'>;
 
@@ -73,23 +74,10 @@ const OnboardingScreen1 = ({ navigation }: Props) => {
       <StatusBar barStyle="dark-content" />
 
       {/* Top Navigation Row: 3 Dashes + Skip */}
-      <View className="flex-row items-center justify-between px-6">
-        <View className="flex-row items-center gap-1.5">
-          {/* Active Dash 1 */}
-          <View className="h-1.5 w-6 rounded-full bg-[#04788A]" />
-          {/* Inactive Dashes 2 & 3 */}
-          <View className="h-1.5 w-2.5 rounded-full bg-[#D5D2C8]" />
-          <View className="h-1.5 w-2.5 rounded-full bg-[#D5D2C8]" />
-        </View>
-
-        <TouchableOpacity
-          onPress={() => navigation.replace('Login')}
-          activeOpacity={0.7}
-          className="py-1 pl-3"
-        >
-          <Text className="text-xs font-medium text-stone-600">Skip</Text>
-        </TouchableOpacity>
-      </View>
+      <OnboardingHeader
+        activeStep={1}
+        onSkip={() => navigation.replace('Login')}
+      />
 
       {/* Headline */}
       <View className="mt-5 px-6">
