@@ -2,3 +2,11 @@ node_modules/
 .env
 dist/
 *.log
+
+# Local IDE, AI tools & duplicate lockfiles
+.vscode/
+.agents/
+.claude/
+.cursor/
+.devin/
+package-lock.json
