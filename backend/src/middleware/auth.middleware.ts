@@ -2,6 +2,8 @@ import { type Request, type Response, type NextFunction } from "express";
 import jwt from "jsonwebtoken";
 import { Role } from "@prisma/client";
 import { type AuthPayload } from "../types/express";
+import prisma from "../lib/prisma";
+import { error } from "node:console";
 
 export const protect = (
   req: Request,

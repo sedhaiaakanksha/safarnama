@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import prisma from "../lib/prisma";
 import { error } from "node:console";
+import { VerificationStatus } from "@prisma/client";
 
 export const register = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -25,7 +26,7 @@ export const register = async (req: Request, res: Response): Promise<void> => {
       citizenshipNumber,
       nidNumber,
       licenseNumber,
-    } = req.body;
+    } = req.body ?? {};
 
     if (!name || !email || !password) {
       res.status(400).json({ error: "Name, email, and password are required" });
@@ -164,6 +165,19 @@ export const login = async (req: Request, res: Response): Promise<void> => {
 
     if (!isMatch) {
       res.status(401).json({ error: "Invalid credentials" });
+      return;
+    }
+
+    //prevents unverified guides from logging in
+
+    if (user.role == "GUIDE" && !user.guideProfile?.isVerified) {
+      res.status(403).json({
+        error:
+          user.guideProfile?.verificationStatus == "REJECTED"
+            ? `Your verification was rejected : ${user.guideProfile.rejectionReason}`
+            : "Your guide account is pending admin verification",
+        VerificationStatus: user.guideProfile?.verificationStatus ?? "PENDING",
+      });
       return;
     }
 
