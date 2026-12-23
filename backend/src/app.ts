@@ -4,19 +4,22 @@ import authRoutes from "./routes/auth.routes";
 import adminRoutes from "./routes/admin.routes";
 
 const app = express();
-//Global Middleware
+
+// Global Middleware
 app.use(cors());
 app.use(express.json());
+app.use("/uploads", express.static("uploads"));
 
 // Health Check
 app.get("/health", (_req, res) => {
   res.status(200).json({ status: "ok" });
 });
 
-//API Routes
+// API Routes
 app.use("/api/auth", authRoutes);
+app.use("/api/admin", adminRoutes);
 
-//404 Handler for unknown routes
+// 404 Handler for unknown routes
 app.use((_req, res) => {
   res.status(404).json({ error: "Route not found" });
 });

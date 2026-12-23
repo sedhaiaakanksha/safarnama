@@ -102,9 +102,7 @@ const OnboardingScreen1 = ({ navigation }: Props) => {
         </Text>
 
         <TouchableOpacity
-          onPress={() => {
-            // Next step: will advance to Onboarding Screen 2
-          }}
+          onPress={() => navigation.replace('Onboarding2')}
           activeOpacity={0.85}
           className="w-full items-center justify-center rounded-full bg-[#04788A] py-4"
         >

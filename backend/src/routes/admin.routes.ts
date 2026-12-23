@@ -7,9 +7,9 @@ import {
 
 const router = Router();
 
-router.get("/guide/pending", protect, authorize("ADMIN"), getPendingGuides);
+router.get("/guides/pending", protect, authorize("ADMIN"), getPendingGuides);
 router.patch(
-  "/guide/:id/review",
+  "/guides/:id/review",
   protect,
   authorize("ADMIN"),
   reviewGuideVerification,
