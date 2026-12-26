@@ -90,6 +90,11 @@ model GuideProfile {
   nidImageUrl         String?
   licenseNumber       String?
   licenseImageUrl     String?
+  licenseValidUntil   String?
+  yearsExperience     Int                @default(0)
+  bio                 String?
+  serviceRegions      String[]           @default([])
+  languagesSpoken     String[]           @default([])
   verificationStatus  VerificationStatus @default(PENDING)
   rejectionReason     String?
   isVerified          Boolean            @default(false)

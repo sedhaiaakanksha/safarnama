@@ -1,5 +1,18 @@
 import { type Request, type Response } from "express";
 import prisma from "../lib/prisma";
+import path from "path";
+import fs from "fs/promises";
+
+// Helper to delete uploaded files from disk when a guide is rejected
+const deleteUploadedFile = async (relativeUrl?: string | null) => {
+  if (!relativeUrl) return;
+  try {
+    const filePath = path.join(process.cwd(), relativeUrl.replace(/^\/+/, ""));
+    await fs.unlink(filePath);
+  } catch {
+    // Ignore if file does not exist or was already removed
+  }
+};
 
 // GET /api/admin/guides/pending
 export const getPendingGuides = async (
@@ -35,6 +48,11 @@ export const getPendingGuides = async (
       citizenshipNumber: guide.citizenshipNumber,
       nidNumber: guide.nidNumber,
       licenseNumber: guide.licenseNumber,
+      licenseValidUntil: guide.licenseValidUntil,
+      yearsExperience: guide.yearsExperience,
+      bio: guide.bio,
+      serviceRegions: guide.serviceRegions,
+      languagesSpoken: guide.languagesSpoken,
       documents: {
         citizenshipFrontUrl: guide.citizenshipFrontUrl
           ? `${baseUrl}${guide.citizenshipFrontUrl}`
@@ -103,6 +121,13 @@ export const reviewGuideVerification = async (
 
     const existingGuide = await prisma.guideProfile.findUnique({
       where: { id },
+      include: {
+        user: {
+          select: {
+            profilePicture: true,
+          },
+        },
+      },
     });
 
     if (!existingGuide) {
@@ -110,32 +135,49 @@ export const reviewGuideVerification = async (
       return;
     }
 
-    const isApproved = action === "APPROVE";
-
-    const updatedGuide = await prisma.guideProfile.update({
-      where: { id },
-      data: {
-        verificationStatus: isApproved ? "APPROVED" : "REJECTED",
-        isVerified: isApproved,
-        rejectionReason: isApproved ? null : rejectionReason.trim(),
-      },
-      include: {
-        user: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-            phone: true,
+    if (action === "APPROVE") {
+      const updatedGuide = await prisma.guideProfile.update({
+        where: { id },
+        data: {
+          verificationStatus: "APPROVED",
+          isVerified: true,
+          rejectionReason: null,
+        },
+        include: {
+          user: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+              phone: true,
+            },
           },
         },
-      },
+      });
+
+      res.status(200).json({
+        message: "Guide approved successfully",
+        guide: updatedGuide,
+      });
+      return;
+    }
+    await Promise.all([
+      deleteUploadedFile(existingGuide.user.profilePicture),
+      deleteUploadedFile(existingGuide.citizenshipFrontUrl),
+      deleteUploadedFile(existingGuide.citizenshipBackUrl),
+      deleteUploadedFile(existingGuide.nidImageUrl),
+      deleteUploadedFile(existingGuide.licenseImageUrl),
+    ]);
+
+    await prisma.user.delete({
+      where: { id: existingGuide.userId },
     });
 
     res.status(200).json({
-      message: isApproved
-        ? "Guide approved successfully"
-        : "Guide application rejected",
-      guide: updatedGuide,
+      message:
+        "Guide application rejected and the user account removed so they can re-register",
+      deletedUserId: existingGuide.userId,
+      rejectionReason: rejectionReason.trim(),
     });
   } catch (error) {
     console.error("Error reviewing guide verification", error);
