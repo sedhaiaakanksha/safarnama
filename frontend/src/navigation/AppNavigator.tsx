@@ -11,6 +11,7 @@ import TravellerRegistrationScreen from '../screens/auth/TravellerRegistrationSc
 import TravellerProfileSetup from '../screens/auth/TravellerProfileSetup';
 import AdminDashboardScreen from '../screens/admin/AdminDashboardScreen';
 import GuideVerificationScreen from '../screens/admin/GuideVerificationScreen';
+import GuideRegistrationScreen from '../screens/auth/GuideRegistrationScreen';
 
 export type RootStackParamList = {
   Splash: undefined;
@@ -27,6 +28,14 @@ export type RootStackParamList = {
   };
   AdminDashboard: undefined;
   GuideVerification: undefined;
+  GuideRegistration:
+    | {
+        name?: string;
+        email?: string;
+        phone?: string;
+        password?: string;
+      }
+    | undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -55,6 +64,10 @@ export default function AppNavigator() {
         <Stack.Screen
           name="GuideVerification"
           component={GuideVerificationScreen}
+        />
+        <Stack.Screen
+          name="GuideRegistration"
+          component={GuideRegistrationScreen}
         />
       </Stack.Navigator>
     </NavigationContainer>

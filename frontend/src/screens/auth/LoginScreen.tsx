@@ -51,7 +51,6 @@ const LoginScreen = ({ navigation }: Props) => {
     try {
       setLoading(true);
 
-      setLoading(true);
       const { token, user } = await loginApi(trimmed, password);
 
       await AsyncStorage.setItem('safarnama_token', token);
@@ -207,7 +206,7 @@ const LoginScreen = ({ navigation }: Props) => {
 
           {/* Guide Registration Card */}
           <TouchableOpacity
-            onPress={() => navigation.navigate('TravellerRegistration')}
+            onPress={() => navigation.navigate('GuideRegistration')}
             activeOpacity={0.8}
             className="mb-3 flex-row items-center justify-between rounded-2xl border border-[#DFD9C8] bg-[#F5F2EA] px-4 py-3.5"
           >
@@ -220,7 +219,7 @@ const LoginScreen = ({ navigation }: Props) => {
                   Create account as a Guide
                 </Text>
                 <Text className="mt-0.5 text-[11px] text-stone-600">
-                  For licensed Nepal trekking guides
+                  For trekking guides
                 </Text>
               </View>
             </View>
