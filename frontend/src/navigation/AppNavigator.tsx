@@ -7,7 +7,8 @@ import OnboardingScreen1 from '../screens/onboarding/OnboardingScreen1';
 import OnboardingScreen2 from '../screens/onboarding/OnboardingScreen2';
 import OnboardingScreen3 from '../screens/onboarding/OnboardingScreen3';
 import LoginScreen from '../screens/auth/LoginScreen';
-import RegisterScreen from '../screens/auth/RegisterScreen';
+import TravellerRegistrationScreen from '../screens/auth/TravellerRegistrationScreen';
+import TravellerProfileSetup from '../screens/auth/TravellerProfileSetup';
 import AdminDashboardScreen from '../screens/admin/AdminDashboardScreen';
 import GuideVerificationScreen from '../screens/admin/GuideVerificationScreen';
 
@@ -17,7 +18,13 @@ export type RootStackParamList = {
   Onboarding2: undefined;
   Onboarding3: undefined;
   Login: undefined;
-  Register: undefined;
+  TravellerRegistration: undefined;
+  TravellerProfileSetup: {
+    name: string;
+    email: string;
+    phone: string;
+    password: string;
+  };
   AdminDashboard: undefined;
   GuideVerification: undefined;
 };
@@ -36,7 +43,14 @@ export default function AppNavigator() {
         <Stack.Screen name="Onboarding2" component={OnboardingScreen2} />
         <Stack.Screen name="Onboarding3" component={OnboardingScreen3} />
         <Stack.Screen name="Login" component={LoginScreen} />
-        <Stack.Screen name="Register" component={RegisterScreen} />
+        <Stack.Screen
+          name="TravellerRegistration"
+          component={TravellerRegistrationScreen}
+        />
+        <Stack.Screen
+          name="TravellerProfileSetup"
+          component={TravellerProfileSetup}
+        />
         <Stack.Screen name="AdminDashboard" component={AdminDashboardScreen} />
         <Stack.Screen
           name="GuideVerification"

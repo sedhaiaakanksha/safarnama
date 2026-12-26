@@ -50,8 +50,7 @@ const LoginScreen = ({ navigation }: Props) => {
 
     try {
       setLoading(true);
-      // await login(trimmed, password);
-      console.log('Logging in with:', { identifier: trimmed });
+
       setLoading(true);
       const { token, user } = await loginApi(trimmed, password);
 
@@ -60,6 +59,10 @@ const LoginScreen = ({ navigation }: Props) => {
 
       if (user.role === 'ADMIN') {
         navigation.replace('AdminDashboard');
+      } else if (user.role === 'GUIDE') {
+        Alert.alert('Welcome Guide', `Signed in as ${user.name}`);
+      } else {
+        Alert.alert('Welcome to Safarnama', `Signed in as ${user.name}`);
       }
     } catch (error: any) {
       const message =
@@ -132,7 +135,7 @@ const LoginScreen = ({ navigation }: Props) => {
             </View>
 
             <TouchableOpacity
-              onPress={() => navigation.navigate('Register')}
+              onPress={() => navigation.navigate('TravellerRegistration')}
               activeOpacity={0.75}
               className="flex-1 items-center rounded-full py-2"
             >
@@ -193,7 +196,7 @@ const LoginScreen = ({ navigation }: Props) => {
           <View className="my-4 flex-row items-center justify-between px-1">
             <Text className="text-xs text-stone-700">New to Safarnama?</Text>
             <TouchableOpacity
-              onPress={() => navigation.navigate('Register')}
+              onPress={() => navigation.navigate('TravellerRegistration')}
               activeOpacity={0.7}
             >
               <Text className="text-xs font-bold text-[#04788A]">
@@ -204,7 +207,7 @@ const LoginScreen = ({ navigation }: Props) => {
 
           {/* Guide Registration Card */}
           <TouchableOpacity
-            onPress={() => navigation.navigate('Register')}
+            onPress={() => navigation.navigate('TravellerRegistration')}
             activeOpacity={0.8}
             className="mb-3 flex-row items-center justify-between rounded-2xl border border-[#DFD9C8] bg-[#F5F2EA] px-4 py-3.5"
           >
